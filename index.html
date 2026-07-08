@@ -1,1 +1,497 @@
-Home page for jafenhar website.
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kyle Everson | DevOps, GIS, and Aviation Software</title>
+  <meta name="description" content="Kyle Everson is a DevOps engineer, geospatial administrator, and long-time aviation software leader based in Salem, Oregon.">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d252c;
+      --muted: #5d6973;
+      --line: #d8e0e5;
+      --paper: #f7f8f5;
+      --panel: #ffffff;
+      --accent: #0f766e;
+      --accent-dark: #164e63;
+      --warm: #b45309;
+      --shadow: 0 22px 60px rgba(29, 37, 44, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent-dark);
+      text-decoration-color: rgba(15, 118, 110, 0.35);
+      text-underline-offset: 0.18em;
+    }
+
+    a:hover {
+      color: var(--accent);
+      text-decoration-color: currentColor;
+    }
+
+    .page {
+      min-height: 100vh;
+    }
+
+    .hero {
+      background:
+        linear-gradient(135deg, rgba(15, 118, 110, 0.94), rgba(22, 78, 99, 0.92)),
+        url("data:image/svg+xml,%3Csvg width='1600' height='900' viewBox='0 0 1600 900' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='1600' height='900' fill='%231d252c'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.22'%3E%3Cpath d='M-70 650 C180 520 340 710 540 575 S920 315 1180 385 1530 595 1660 430'/%3E%3Cpath d='M-90 485 C150 365 340 450 520 365 S900 160 1135 205 1430 365 1660 240'/%3E%3Cpath d='M70 900 L365 0 M430 900 L725 0 M790 900 L1085 0 M1150 900 L1445 0'/%3E%3Cpath d='M0 150 L1600 760 M0 355 L1600 865 M0 55 L1600 625'/%3E%3C/g%3E%3Cg fill='%23f59e0b' fill-opacity='.55'%3E%3Ccircle cx='335' cy='512' r='7'/%3E%3Ccircle cx='678' cy='346' r='5'/%3E%3Ccircle cx='1035' cy='232' r='7'/%3E%3Ccircle cx='1234' cy='410' r='5'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+    }
+
+    .hero-inner,
+    .content {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .hero-inner {
+      min-height: 78vh;
+      display: grid;
+      align-content: center;
+      gap: 28px;
+      padding: 72px 0 64px;
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1.08;
+    }
+
+    h1 {
+      max-width: 870px;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 850;
+    }
+
+    .hero-copy {
+      max-width: 760px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: clamp(1.08rem, 2vw, 1.35rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      border-radius: 8px;
+      padding: 10px 16px;
+      color: #fff;
+      font-weight: 750;
+      text-decoration: none;
+      transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .button.primary {
+      background: #fff;
+      color: var(--accent-dark);
+      border-color: #fff;
+    }
+
+    .button:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.7);
+    }
+
+    .button.primary:hover {
+      background: #f1f5f3;
+      color: var(--accent-dark);
+    }
+
+    .content {
+      padding: 56px 0 72px;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .section {
+      padding: 34px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .section-title {
+      color: var(--accent-dark);
+      font-size: 0.9rem;
+      font-weight: 850;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .lede {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      line-height: 1.45;
+    }
+
+    .snapshot {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .snapshot dl {
+      display: grid;
+      gap: 16px;
+      margin: 0;
+    }
+
+    .snapshot dt {
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .snapshot dd {
+      margin: 4px 0 0;
+      font-weight: 750;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .skills li {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      padding: 7px 12px;
+      color: var(--accent-dark);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+
+    .role {
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+      gap: 24px;
+      padding: 24px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .role-meta {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .role-meta strong {
+      display: block;
+      color: var(--warm);
+      font-size: 1rem;
+    }
+
+    .role h3 {
+      color: var(--ink);
+      font-size: clamp(1.3rem, 2vw, 1.75rem);
+    }
+
+    .company {
+      margin: 6px 0 14px;
+      color: var(--accent-dark);
+      font-weight: 800;
+    }
+
+    .role p,
+    .role ul {
+      margin-top: 0;
+    }
+
+    .role ul {
+      padding-left: 1.15rem;
+      margin-bottom: 0;
+    }
+
+    .role li + li {
+      margin-top: 8px;
+    }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .focus {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+    }
+
+    .focus h3 {
+      color: var(--accent-dark);
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .focus p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer .content {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 0;
+    }
+
+    @media (max-width: 760px) {
+      .hero-inner,
+      .content {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .hero-inner {
+        min-height: 74vh;
+        padding: 48px 0 44px;
+      }
+
+      .intro-grid,
+      .role,
+      .focus-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .role {
+        gap: 14px;
+        padding: 20px;
+      }
+
+      footer .content {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <p class="eyebrow">Salem, Oregon · Remote</p>
+        <h1 id="hero-title">Kyle Everson</h1>
+        <p class="hero-copy">DevOps engineer, geospatial administrator, and aviation software builder with more than three decades of experience shipping systems for pilots, passengers, government programs, and GIS teams.</p>
+        <div class="hero-actions" aria-label="Profile links">
+          <a class="button primary" href="#experience-title">View Experience</a>
+          <a class="button" href="https://www.linkedin.com/in/kyleeverson/">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="content">
+      <section class="section intro-grid" aria-labelledby="profile-title">
+        <div>
+          <h2 class="section-title" id="profile-title">Profile</h2>
+          <p class="lede">I design, automate, and operate cloud and geospatial environments for high-availability production systems. My work spans AWS infrastructure, CI/CD pipelines, infrastructure as code, ArcGIS administration, aviation weather, flight planning, and product development from concept through launch.</p>
+        </div>
+        <aside class="snapshot" aria-label="Career snapshot">
+          <dl>
+            <div>
+              <dt>Current Role</dt>
+              <dd>DevOps Engineer, Geospatial Administrator</dd>
+            </div>
+            <div>
+              <dt>Current Company</dt>
+              <dd>General Dynamics Information Technology</dd>
+            </div>
+            <div>
+              <dt>Focus Areas</dt>
+              <dd>AWS, ArcGIS, CI/CD, IaC, aviation software</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+
+      <section class="section" aria-labelledby="focus-title">
+        <h2 class="section-title" id="focus-title">Current Focus</h2>
+        <div class="focus-grid">
+          <article class="focus">
+            <h3>Cloud DevOps</h3>
+            <p>Designing and maintaining AWS infrastructure for a large government contract, including EC2, S3, RDS, CI/CD automation, Ansible, Terraform, CloudFormation, security controls, compliance, troubleshooting, and technical guidance for cloud initiatives.</p>
+          </article>
+          <article class="focus">
+            <h3>ArcGIS Administration</h3>
+            <p>Configuring ArcGIS Server, ArcGIS Desktop, ArcGIS Online, user access, data storage, service permissions, system monitoring, patches, integrations, and security practices for reliable geospatial services.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="skills-title">
+        <h2 class="section-title" id="skills-title">Capabilities</h2>
+        <ul class="skills">
+          <li>AWS Infrastructure</li>
+          <li>CI/CD Pipelines</li>
+          <li>Terraform</li>
+          <li>CloudFormation</li>
+          <li>Ansible</li>
+          <li>ArcGIS Server</li>
+          <li>ArcGIS Online</li>
+          <li>GIS Data Management</li>
+          <li>Security &amp; Compliance</li>
+          <li>REST APIs</li>
+          <li>Mobile Applications</li>
+          <li>Aviation Weather</li>
+          <li>Flight Planning Systems</li>
+          <li>C++ / MFC</li>
+          <li>Product Leadership</li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="experience-title">
+        <h2 class="section-title" id="experience-title">Experience</h2>
+        <div class="timeline">
+          <article class="role">
+            <div class="role-meta">
+              <strong>Jul 2018 - Present</strong>
+              Salem, Oregon · Remote
+            </div>
+            <div>
+              <h3>DevOps Engineer, Geospatial Administrator</h3>
+              <p class="company">General Dynamics Information Technology</p>
+              <ul>
+                <li>Design, implement, and maintain AWS infrastructure supporting applications and services for a large government contract.</li>
+                <li>Develop and maintain CI/CD pipelines that automate build, test, and deployment processes.</li>
+                <li>Provision and manage AWS services including EC2, S3, RDS, and supporting cloud resources using Ansible, Terraform, and CloudFormation.</li>
+                <li>Apply security best practices and compliance standards across AWS and ArcGIS environments.</li>
+                <li>Administer ArcGIS Server, ArcGIS Desktop, ArcGIS Online, accounts, permissions, data organization, system performance, updates, patches, integrations, and GIS project support.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="role">
+            <div class="role-meta">
+              <strong>Dec 2011 - Jul 2018</strong>
+              Salem, Oregon
+            </div>
+            <div>
+              <h3>Software Engineer Principal Leader</h3>
+              <p class="company">General Dynamics Information Technology</p>
+              <p>Led new product development under the FAA-based DUATS contract, providing aviation weather, flight planning, and flight plan filing for general aviation pilots. Focused on mobile applications as a team of one, contributed new web capabilities with a four-person team, and helped move REST API endpoints from development into full production.</p>
+            </div>
+          </article>
+
+          <article class="role">
+            <div class="role-meta">
+              <strong>Oct 1997 - Oct 2011</strong>
+              Aurora, Oregon
+            </div>
+            <div>
+              <h3>President / Co-Owner</h3>
+              <p class="company">Stenbock &amp; Everson, Inc.</p>
+              <p>Served as primary product developer, creating Golden Eagle flight planning software from conception through launch. Built graphic flight planning, weather integration with DUATS, tablet-based aviation chart storage for ChartCase, and passenger awareness products SkyShow and JetMap, later acquired by Honeywell.</p>
+            </div>
+          </article>
+
+          <article class="role">
+            <div class="role-meta">
+              <strong>1996 - 1997</strong>
+              Aurora, Oregon
+            </div>
+            <div>
+              <h3>Software Engineer</h3>
+              <p class="company">Jeppesen</p>
+              <p>Worked on the FliteStar Windows flight planning application and helped transition MentorPlus products into the Jeppesen product line.</p>
+            </div>
+          </article>
+
+          <article class="role">
+            <div class="role-meta">
+              <strong>May 1990 - 1996</strong>
+              Aurora, Oregon
+            </div>
+            <div>
+              <h3>Vice President</h3>
+              <p class="company">MentorPlus Software</p>
+              <ul>
+                <li>Led product development and managed the engineering team as the company grew.</li>
+                <li>Developed FlightSchool, a pilot written exam training application with a custom database, study materials, and learning engine.</li>
+                <li>Built FliteStar, a full-featured flight planning system with maps, aircraft models, weight and balance calculations, DUATS connectivity, flight plan filing, and auto-routing across airway structures.</li>
+                <li>Created Approach Pro, an electronic FAA terminal procedure viewer with custom scanning, file management, and database tooling.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="content">
+      <span>&copy; 2026 Kyle Everson</span>
+      <span>DevOps · GIS · Aviation Software</span>
+    </div>
+  </footer>
+</body>
+</html>
